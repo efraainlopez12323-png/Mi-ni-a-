@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Mi niña ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080808;
+  --gold: #c6a875;
+  --white: #f5f0e8;
+  --muted: #a29b91;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #080808;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-content {
+  max-width: 650px;
+  animation: appear 2s ease;
+}
+
+.intro small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 9vw, 85px);
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.intro h1 em {
+  color: var(--gold);
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  padding: 15px 30px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: #080808;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198,168,117,.12), transparent 70%);
+  animation: glow 6s infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 850px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 11vw, 110px);
+  font-weight: 300;
+  line-height: .95;
+}
+
+.hero h1 em {
+  display: block;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 450px;
+  margin: 35px auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+.scroll {
+  margin-top: 65px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: float 2s infinite;
+}
+
+.container {
+  width: min(1050px, 88%);
+  margin: auto;
+}
+
+section {
+  padding: 120px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 65px);
+  font-weight: 300;
+}
+
+.heading em {
+  color: var(--gold);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 15px;
+}
+
+.message {
+  background: #0e0e0e;
+  position: relative;
+}
+
+.message::before,
+.message::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 100px;
+  background: linear-gradient(transparent, var(--gold), transparent);
+  left: 50%;
+}
+
+.message::before {
+  top: 0;
+}
+
+.message::after {
+  bottom: 0;
+}
+
+.letter {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+}
+
+.letter p {
+  color: #c9c1b6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 25px;
+}
+
+.letter .highlight {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.gallery-section {
+  background: #080808;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid rgba(198,168,117,.15);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s ease, opacity .5s ease;
+}
+
+.photo:hover img {
+  transform: scale(1.06);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 15px 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,.8));
+  font-family: 'Cormorant Garamond', serif;
+  color: #fff;
+  font-size: 18px;
+}
+
+.photo.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  color: #766b5a;
+}
+
+.photo.empty span {
+  font-size: 35px;
+  font-weight: 200;
+}
+
+.photo.empty small {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.audio-section {
+  padding: 80px 20px;
+  background: #0e0e0e;
+  text-align: center;
+}
+
+.audio-player {
+  max-width: 500px;
+  margin: 35px auto 0;
+  padding: 30px;
+  border: 1px solid rgba(198,168,117,.25);
+}
+
+.audio-player p {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+audio {
+  width: 100%;
+  height: 40px;
+}
+
+audio::-webkit-media-controls-panel {
+  background: #d4c2a0;
+}
+
+.final-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.final-content {
+  max-width: 700px;
+}
+
+.final-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 9vw, 85px);
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.final-content h2 em {
+  color: var(--gold);
+}
+
+.final-content p {
+  margin-top: 30px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.signature {
+  margin-top: 55px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-style: italic;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #655e53;
+  font-size: 9px;
+  letter-spacing: 3px;
+  border-top: 1px solid rgba(198,168,117,.12);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { transform: scale(.9); opacity: .5; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@media(max-width: 700px) {
+  section {
+    padding: 85px 0;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .photo {
+    aspect-ratio: 3 / 4;
+  }
+
+  .letter p {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA DE INICIO -->
+<div class="intro" id="intro">
+  <div class="intro-content">
+    <small>Un pequeño detalle para ti</small>
+    <h1>Para ti,<br><em>mi niña bonita.</em></h1>
+    <p>Hay personas que merecen escuchar cosas bonitas de vez en cuando...</p>
+    <button class="btn" onclick="iniciarPagina()">Descubrir mi mensaje</button>
+  </div>
+</div>
+
+<!-- PORTADA -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Una pequeña colección de cosas bonitas</div>
+    <h1>Mi niña <em>bonita.</em></h1>
+    <p class="hero-description">
+      Hay personas que tienen algo difícil de explicar.
+      Una sonrisa especial, una mirada que transmite mucho
+      y una manera de ser que las hace inolvidables.
+      Tú eres una de ellas.
+    </p>
+    <div class="scroll">Desliza para descubrir ↓</div>
+  </div>
+</header>
+
+<!-- MENSAJE -->
+<section class="message">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow">Unas palabras para ti</div>
+      <h2 class="heading">Lo bonito de <em>ser tú.</em></h2>
+    </div>
+
+    <div class="letter reveal">
+
+      <p>
+        Hay algo en tu sonrisa que merece una mención especial.
+        No sé si alguna vez te has detenido a pensar en lo bonita
+        que es, pero tiene esa capacidad de hacer que un momento
+        sencillo se convierta en algo mucho más agradable.
+      </p>
+
+      <p>
+        Y tus ojitos... esos ojitos de cafecito oscuro.
+        Tienen una belleza particular, de esas que no necesitan
+        demasiadas palabras para llamar la atención.
+        Son simplemente preciosos, y espero que nunca dejes
+        de mirarte con el mismo cariño con el que mereces ser vista.
+      </p>
+
+      <p>
+        Tu forma de hablar también tiene algo especial.
+        No sé si es tu voz, tu manera de pronunciar las palabras
+        o esa forma tan tuya de expresarte, pero hay algo en ella
+        que consigue captar toda mi atención.
+      </p>
+
+      <p>
+        Me gusta que no todos tus días sean iguales.
+        Que a veces estés llena de alegría y otras veces
+        simplemente necesites un poquito de tranquilidad.
+        No tienes que estar sonriendo todo el tiempo para ser
+        maravillosa. También tienes derecho a sentirte triste,
+        a tener días difíciles y a no tenerlo todo resuelto.
+      </p>
+
+      <p>
+        Hay una ternura en tu manera de tratarme que aprecio mucho.
+        Quizás sean pequeños detalles que para ti pasan desapercibidos,
+        pero que tienen una forma muy bonita de demostrar
+        la clase de persona que eres.
+      </p>
+
+      <p>
+        Quiero que nunca sientas que debes cambiar tu personalidad
+        para agradarle al mundo. No escondas tu alegría,
+        no te avergüences de tus días sensibles y no permitas
+        que nadie te haga pensar que sentir demasiado es algo malo.
+        Tu manera de ser también merece ser comprendida.
+      </p>
+
+      <p class="highlight">
+        Eres bonita cuando sonríes, cuando hablas,
+        cuando estás feliz y también cuando simplemente eres tú.
+      </p>
+
+      <p>
+        Ojalá la vida te regale motivos suficientes para sonreír,
+        personas que sepan cuidar tu corazón y momentos
+        que te recuerden lo maravilloso que es estar aquí.
+        Mereces cosas bonitas, incluso en esos días
+        en los que te cuesta reconocerlo.
+      </p>
+
+      <div class="signature">
+        Con mucho cariño, para ti. ♡
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOTOGRAFÍAS -->
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <div class="eyebrow">Una belleza que merece recordarse</div>
+      <h2 class="heading">Pequeños <em>instantes.</em></h2>
+      <p class="description">
+        Seis pequeños espacios para guardar fotografías
+        de una niña que tiene una manera muy bonita de ser.
+      </p>
+    </div>
+
+    <div class="gallery" id="gallery">
+
+      <div class="photo empty" id="slot1">
+        <span>01</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+      <div class="photo empty" id="slot2">
+        <span>02</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+      <div class="photo empty" id="slot3">
+        <span>03</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+      <div class="photo empty" id="slot4">
+        <span>04</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+      <div class="photo empty" id="slot5">
+        <span>05</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+      <div class="photo empty" id="slot6">
+        <span>06</span>
+        <small>Buscando recuerdo...</small>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+<section class="audio-section">
+  <div class="container">
+    <div class="eyebrow">Un pequeño acompañamiento</div>
+    <h2 class="heading">Una melodía para <em>ti.</em></h2>
+    <p class="description">
+      Porque hay personas que merecen tener
+      una canción acompañando sus pequeños momentos.
+    </p>
+
+    <div class="audio-player reveal">
+      <p>Una canción para mi niña ♡</p>
+      <audio id="backgroundMusic" controls preload="metadata">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+    </div>
+  </div>
+</section>
+
+<!-- DESPEDIDA -->
+<section class="final-section">
+  <div class="final-content reveal">
+    <div class="eyebrow">Antes de que te vayas...</div>
+    <h2>Nunca olvides lo <em>maravillosa que eres.</em></h2>
+
+    <p>
+      No necesitas ser perfecta, tener siempre una sonrisa
+      ni fingir que todo está bien.
+      Eres valiosa tal y como eres, con tus días felices,
+      tus momentos sensibles, tus ocurrencias y cada uno
+      de esos pequeños detalles que forman tu personalidad.
+    </p>
+
+    <p>
+      Ojalá nunca te falten razones para sonreír,
+      sueños por cumplir y personas que te recuerden
+      lo bonita que es tu existencia.
+    </p>
+
+    <div class="signature">
+      Sigue siendo tú, mi niña bonita. ♡
+    </div>
+  </div>
+</section>
+
+<footer>
+  HECHO CON CARIÑO · PARA MI NIÑA ♡
+</footer>
+
+<script>
+
+/* INICIAR LA PÁGINA */
+function iniciarPagina() {
+  document.getElementById("intro").classList.add("hide");
+
+  const musica = document.getElementById("backgroundMusic");
+
+  if (musica.src) {
+    musica.play().catch(() => {
+      console.log("Pulsa Play para reproducir la música.");
+    });
+  }
+}
+
+/* ANIMACIONES AL DESPLAZARSE */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* DETECTOR AUTOMÁTICO DE FOTOGRAFÍAS */
+const extensiones = ["jpg", "jpeg", "png", "webp"];
+
+function comprobarImagen(ruta) {
+  return new Promise(resolve => {
+    const imagen = new Image();
+
+    imagen.onload = () => resolve(ruta);
+    imagen.onerror = () => resolve(null);
+
+    imagen.src = ruta;
+  });
+}
+
+async function buscarImagen(numero) {
+
+  const ubicaciones = [
+    `./foto${numero}`,
+    `./assets/foto${numero}`
+  ];
+
+  for (const ubicacion of ubicaciones) {
+
+    for (const extension of extensiones) {
+
+      const ruta = `${ubicacion}.${extension}`;
+      const resultado = await comprobarImagen(ruta);
+
+      if (resultado) {
+        return resultado;
+      }
+    }
+  }
+
+  return null;
+}
+
+async function cargarFotografias() {
+
+  for (let numero = 1; numero <= 6; numero++) {
+
+    const espacio = document.getElementById(`slot${numero}`);
+    const ruta = await buscarImagen(numero);
+
+    if (ruta) {
+
+      espacio.classList.remove("empty");
+      espacio.innerHTML = "";
+
+      const imagen = document.createElement("img");
+      imagen.src = ruta;
+      imagen.alt = `Fotografía ${numero}`;
+
+      const texto = document.createElement("div");
+      texto.className = "photo-caption";
+
+      const frases = [
+        "Una sonrisa bonita ♡",
+        "Esos ojitos tan especiales",
+        "Simplemente tú",
+        "Una belleza natural",
+        "Un instante para recordar",
+        "Mi niña bonita ♡"
+      ];
+
+      texto.textContent = frases[numero - 1];
+
+      espacio.appendChild(imagen);
+      espacio.appendChild(texto);
+
+      console.log(`Fotografía ${numero} encontrada: ${ruta}`);
+
+    } else {
+
+      espacio.innerHTML = `
+        <span>0${numero}</span>
+        <small>Espacio para una fotografía</small>
+      `;
+
+      console.log(`No se encontró foto${numero}`);
+    }
+  }
+}
+
+/* DETECTOR AUTOMÁTICO DE MÚSICA */
+function cargarMusica() {
+
+  const musica = document.getElementById("backgroundMusic");
+
+  const rutas = [
+    "./musica.mp3",
+    "./assets/musica.mp3"
+  ];
+
+  let indice = 0;
+
+  function probarMusica() {
+
+    if (indice >= rutas.length) {
+      console.error("No se encontró musica.mp3");
+      return;
+    }
+
+    const ruta = rutas[indice];
+
+    musica.onerror = function() {
+      console.log(`No se pudo cargar: ${ruta}`);
+
+      indice++;
+      probarMusica();
+    };
+
+    musica.oncanplay = function() {
+      console.log(`Música encontrada: ${ruta}`);
+      musica.onerror = null;
+    };
+
+    musica.src = ruta;
+    musica.load();
+  }
+
+  probarMusica();
+}
+
+/* EJECUTAR LOS DETECTORES */
+cargarFotografias();
+cargarMusica();
+
+</script>
+
+</body>
+</html>
